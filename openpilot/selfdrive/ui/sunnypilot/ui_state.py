@@ -14,6 +14,7 @@ from openpilot.common.params import Params
 from openpilot.selfdrive.ui.sunnypilot.layouts.settings.display import OnroadBrightness
 from openpilot.sunnypilot.models.helpers import ACTIVE_BUNDLE_KEYS, get_active_source
 from openpilot.sunnypilot.sunnylink.sunnylink_state import SunnylinkState
+from openpilot.sunnypilot.system.external_storage import ExternalStorage
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.sunnypilot.widgets.screen_saver import ScreenSaverSP
 
@@ -48,6 +49,7 @@ class UIStateSP:
     ]
 
     self.sunnylink_state = SunnylinkState()
+    self.external_storage = ExternalStorage()
 
     self.screensaver = ScreenSaverSP(params=self.params)
     self.screensaver_enabled: bool = False
@@ -80,6 +82,9 @@ class UIStateSP:
       self.sunnylink_state.start()
     else:
       self.sunnylink_state.stop()
+
+    if gui_app.big_ui():  # mici has no controls for it
+      self.external_storage.start()
 
   def onroad_brightness_handle_alerts(self, _ui_state, alert):
     if not _ui_state.received_since_started("carState"):
