@@ -77,6 +77,19 @@
     "severity": 1,
     "_comment": "Set extra field to lateral or longitudinal."
   },
+  "Offroad_ExternalStorageFormat": {
+    "text": "USB drive needs to be formatted. To keep driving footage on it, go to Settings > Developer > External Storage. Formatting erases everything on the drive.",
+    "severity": 0
+  },
+  "Offroad_ExternalStorageMount": {
+    "text": "USB drive needs to be mounted. Until then, old driving footage is deleted instead of moved to the drive. Go to Settings > Developer > External Storage.",
+    "severity": 0
+  },
+  "Offroad_ExternalStorageFull": {
+    "text": "USB drive is nearly full. There's %1 left. The oldest footage on it is deleted to make room for new footage, so copy off anything you want to keep.",
+    "severity": 0,
+    "_comment": "Set extra field to the free space."
+  },
   "Offroad_Pairing": {
     "text": "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes.",
     "severity": -2,
